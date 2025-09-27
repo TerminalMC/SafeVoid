@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 TerminalMC
+ * Copyright 2025 TerminalMC
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -40,6 +40,7 @@ public class MixinLivingEntity {
                 && options.wrapMax && entity.getY() > options.maxHeight) {
             Vec3 delta = entity.getDeltaMovement();
             entity.teleportTo(entity.getX(), options.minHeight + 10, entity.getZ());
+            entity.snapTo(entity.getX(), options.minHeight + 10, entity.getZ());
             entity.setDeltaMovement(delta);
             entity.hurtMarked = true;
         }
@@ -57,6 +58,7 @@ public class MixinLivingEntity {
             if (options.wrapMin && entity.getY() < options.minHeight) {
                 Vec3 delta = entity.getDeltaMovement();
                 entity.teleportTo(entity.getX(), options.maxHeight - 10, entity.getZ());
+                entity.snapTo(entity.getX(), options.maxHeight - 10, entity.getZ());
                 entity.setDeltaMovement(delta);
                 entity.hurtMarked = true;
             }
